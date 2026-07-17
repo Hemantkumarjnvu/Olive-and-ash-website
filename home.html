@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Marlboro Shop</title>
+	<style>
+		:root{ --accent:#b30000; --bg:#f7f7f7; --card:#fff; }
+		*{box-sizing:border-box}
+		body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#111}
+		header{background:#fff;border-bottom:1px solid #e6e6e6}
+		.container{max-width:1100px;margin:0 auto;padding:0 16px}
+		.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+		.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--accent)}
+		.brand .logo{width:36px;height:36px;background:var(--accent);border-radius:4px}
+		nav ul{display:flex;gap:16px;list-style:none;padding:0;margin:0}
+		nav a{color:#333;text-decoration:none;padding:8px 6px;border-radius:4px}
+		nav a:hover{background:#f0f0f0}
+		.menu-toggle{display:none;border:0;background:transparent;font-size:20px}
+
+		/* Banner */
+		.banner{background:linear-gradient(90deg, rgba(179,0,0,0.08), rgba(0,0,0,0.02));padding:48px 0}
+		.banner-inner{display:flex;gap:24px;align-items:center}
+		.banner-text{flex:1}
+		.banner h1{margin:0 0 8px;font-size:28px;color:var(--accent)}
+		.banner p{margin:0;color:#444}
+
+		/* Products */
+		.products{padding:40px 0}
+		.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+		.card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.04);display:flex;flex-direction:column}
+		.thumb{height:120px;background:#eee;border-radius:6px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;color:#888}
+
+        .thumb img{
+            width: 100%;
+            height: 120px;
+        }
+		.title{font-weight:600;margin:0 0 6px}
+		.desc{font-size:13px;color:#666;flex:1}
+		.meta{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+		.price{font-weight:700;color:var(--accent)}
+		.btn{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+
+		/* Responsive */
+		@media (max-width:900px){
+			.grid{grid-template-columns:repeat(2,1fr)}
+			.banner-inner{flex-direction:column;text-align:center}
+		}
+		@media (max-width:600px){
+			nav ul{display:none}
+			.menu-toggle{display:block}
+			.grid{grid-template-columns:1fr}
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="container nav">
+			<div class="brand">
+				<div class="logo" aria-hidden></div>
+				<div>Marlboro</div>
+			</div>
+			<div class="cart" aria-live="polite" style="display:flex;align-items:center;gap:12px">
+				<button id="cart-btn" class="btn" style="background:transparent;color:var(--accent);padding:6px 10px;border:1px solid var(--accent)">Cart (<span id="cart-count">0</span>)</button>
+			</div>
+			<nav>
+				<button class="menu-toggle" aria-label="Toggle menu">☰</button>
+				<ul>
+					<li><a href="#">Home</a></li>
+					<li><a href="#products">Products</a></li>
+					<li><a href="#about">About</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<section class="banner">
+		<div class="container banner-inner">
+			<div class="banner-text">
+				<h1>Classic Marlboro Collection</h1>
+				<p>Explore our selection of classic blends. Quality packaging and familiar taste.</p>
+			</div>
+			<div style="min-width:220px;max-width:320px">
+				<!-- Replace the src with your banner image path -->
+				<img id="banner-image" src="Assets/Images/banner.png" alt="Promotional banner" style="width:100%;height:auto;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.05);display:block" />
+				<noscript>
+					<div style="background:#fff;padding:16px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+						<strong>Free shipping</strong>
+						<p style="margin:6px 0 0;color:#666;font-size:14px">On orders above $50</p>
+					</div>
+				</noscript>
+				<!-- If you want the text overlay, uncomment and customize below -->
+				<!--
+				<div style="position:relative;margin-top:-56px;padding:12px;color:#fff;text-align:center">
+					<strong>Free shipping</strong>
+					<p style="margin:6px 0 0;font-size:14px">On orders above $50</p>
+				</div>
+				-->
+			</div>
+		</div>
+	</section>
+
+	<main class="container products" id="products">
+		<h2 style="margin:0 0 16px">Products</h2>
+		<div class="grid">
+			<!-- Product 1 -->
+			<div class="card">
+				<div class="thumb">
+                    <img src="Assets/Images/marlboro-red-label-cigarette.webp"/>
+                </div>
+				<h3 class="title">Marlboro Red</h3>
+				<div class="desc">Full-flavor classic blend. Smooth, robust taste for familiar smokers.</div>
+				<div class="meta">
+					<div class="price">$9.99</div>
+					<button class="btn">Add to cart</button>
+				</div>
+			</div>
+
+			<!-- Product 2 -->
+			<div class="card">
+				<div class="thumb">
+                    <img src="Assets/Images/marlboro-gold-light-cigarette.webp"/>
+                </div>
+				<h3 class="title">Marlboro Gold</h3>
+				<div class="desc">A lighter, milder option with a smooth finish.</div>
+				<div class="meta">
+					<div class="price">$9.49</div>
+					<button class="btn">Add to cart</button>
+				</div>
+			</div>
+
+			<!-- Product 3 -->
+			<div class="card">
+				<div class="thumb">
+                    <img src="Assets/Images/marlboro-touch-gray-less-smell.webp"/>
+                </div>
+				<h3 class="title">Marlboro Menthol</h3>
+				<div class="desc">Refreshing menthol variant for those who prefer a cool note.</div>
+				<div class="meta">
+					<div class="price">$10.29</div>
+					<button class="btn">Add to cart</button>
+				</div>
+			</div>
+
+			<!-- Product 4 -->
+			<div class="card">
+				<div class="thumb">
+                    <img src="Assets/Images/Marlboro-Double-Mix-Blueberry-Switch-Cigarette.webp"/>
+                </div>
+				<h3 class="title">Marlboro Bright</h3>
+				<div class="desc">Balanced flavor profile with a clean, crisp taste.</div>
+				<div class="meta">
+					<div class="price">$9.79</div>
+					<button class="btn">Add to cart</button>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<footer style="padding:24px 0;text-align:center;color:#666">
+		<div class="container">© 2026 Marlboro - Created By Hemant</div>
+	</footer>
+
+	
+</body>
+</html>
